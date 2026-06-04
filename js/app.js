@@ -1,13 +1,19 @@
 /* ============================================
-   极简博客 — SPA Router & Rendering
+   杂志编辑风博客 — SPA Router & Rendering
    ============================================ */
 
 (function () {
   "use strict";
 
-  // --- Config ---
+  // --- Site Config ---
+  const SITE_CONFIG = {
+    name: "我的博客",
+    tagline: "记录思考，书写时光。用文字对抗遗忘，用表达理清思绪。",
+  };
+
+  // --- Giscus Config ---
   const GISCUS_CONFIG = {
-    repo: "YOUR_USERNAME/YOUR_REPO",
+    repo: "jim112358/myblog",
     repoId: "YOUR_REPO_ID",
     category: "Announcements",
     categoryId: "YOUR_CATEGORY_ID",
@@ -19,6 +25,57 @@
     theme: "light",
     lang: "zh-CN",
   };
+
+  // --- Theme ---
+  const themeToggle = document.getElementById("theme-toggle");
+  const THEME_KEY = "blog-theme";
+
+  function getCurrentTheme() {
+    return document.documentElement.getAttribute("data-theme") || "light";
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(THEME_KEY, theme);
+    updateThemeIcon(theme);
+    // Rebuild Giscus if on a post page
+    const container = document.getElementById("giscus-container");
+    if (container && container.querySelector(".giscus")) {
+      loadGiscus();
+    }
+  }
+
+  function updateThemeIcon(theme) {
+    if (themeToggle) {
+      themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
+    }
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) {
+      setTheme(saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      setTheme(getCurrentTheme() === "dark" ? "light" : "dark");
+    });
+  }
+
+  // Listen for system theme changes (only if user hasn't manually chosen)
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+      if (!localStorage.getItem(THEME_KEY)) {
+        setTheme(e.matches ? "dark" : "light");
+      }
+    });
+  }
 
   // --- DOM refs ---
   const mainContent = document.getElementById("main-content");
@@ -51,7 +108,6 @@
     const { path, params } = getRoute();
     const segments = path.split("/").filter(Boolean);
 
-    // Update nav active states
     [navHome, navArchive, navAbout].forEach(el => el.classList.remove("active"));
 
     if (path === "/") {
@@ -78,7 +134,6 @@
       renderNotFound();
     }
 
-    // Scroll to top
     window.scrollTo(0, 0);
   }
 
@@ -110,7 +165,6 @@
       marked.setOptions({ breaks: true, gfm: true });
       return marked.parse(md);
     }
-    // Fallback: escape and wrap in <p>
     return "<p>" + escapeHtml(md).replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>") + "</p>";
   }
 
@@ -119,10 +173,17 @@
     const cats = [...new Set(POSTS.map(p => p.category))].sort();
     const allTags = [...new Set(POSTS.flatMap(p => p.tags))].sort();
 
-    let html = '<h1 class="page-title">文章</h1>';
+    let html = "";
+
+    // Hero section
+    html += '<div class="hero">';
+    html += '<h1 class="hero-title">' + escapeHtml(SITE_CONFIG.name) + '</h1>';
+    html += '<p class="hero-tagline">' + escapeHtml(SITE_CONFIG.tagline) + '</p>';
+    html += '<hr class="hero-divider">';
+    html += '</div>';
 
     // Category filters
-    html += '<div class="filters"><span class="filters-label">分类：</span>';
+    html += '<div class="filters"><span class="filters-label">分类</span>';
     html += '<a href="#/" class="category-badge" style="font-weight:600">全部</a>';
     cats.forEach(c => {
       html += '<a href="#/category/' + encodeURIComponent(c) + '" class="category-badge">' + escapeHtml(c) + '</a>';
@@ -131,7 +192,7 @@
 
     // Tag filters
     if (allTags.length > 0) {
-      html += '<div class="filters"><span class="filters-label">标签：</span>';
+      html += '<div class="filters"><span class="filters-label">标签</span>';
       allTags.forEach(t => {
         html += '<a href="#/tag/' + encodeURIComponent(t) + '" class="tag">#' + escapeHtml(t) + '</a>';
       });
@@ -147,14 +208,14 @@
         html += '<li class="post-card">';
         html += '<h2 class="post-card-title"><a href="#/post/' + encodeURIComponent(p.slug) + '">' + escapeHtml(p.title) + '</a></h2>';
         html += '<div class="post-card-meta">';
-        html += '<span>' + formatDate(p.date) + '</span>';
+        html += '<span class="post-card-date">' + formatDate(p.date) + '</span>';
         html += '<a href="#/category/' + encodeURIComponent(p.category) + '" class="category-badge">' + escapeHtml(p.category) + '</a>';
         html += '</div>';
         if (p.excerpt) {
           html += '<p class="post-card-excerpt">' + escapeHtml(p.excerpt) + '</p>';
         }
         if (p.tags.length > 0) {
-          html += '<div style="margin-top:0.4rem">' + buildTagHtml(p.tags) + '</div>';
+          html += '<div style="margin-top:0.5rem">' + buildTagHtml(p.tags) + '</div>';
         }
         html += '</li>';
       });
@@ -192,14 +253,14 @@
       html += '<li class="post-card">';
       html += '<h2 class="post-card-title"><a href="#/post/' + encodeURIComponent(p.slug) + '">' + escapeHtml(p.title) + '</a></h2>';
       html += '<div class="post-card-meta">';
-      html += '<span>' + formatDate(p.date) + '</span>';
+      html += '<span class="post-card-date">' + formatDate(p.date) + '</span>';
       html += '<a href="#/category/' + encodeURIComponent(p.category) + '" class="category-badge">' + escapeHtml(p.category) + '</a>';
       html += '</div>';
       if (p.excerpt) {
         html += '<p class="post-card-excerpt">' + escapeHtml(p.excerpt) + '</p>';
       }
       if (p.tags.length > 0) {
-        html += '<div style="margin-top:0.4rem">' + buildTagHtml(p.tags) + '</div>';
+        html += '<div style="margin-top:0.5rem">' + buildTagHtml(p.tags) + '</div>';
       }
       html += '</li>';
     });
@@ -231,8 +292,6 @@
     }
     html += '</footer>';
     html += '</article>';
-
-    // Comments
     html += '<section class="comments-section"><div id="giscus-container"></div></section>';
 
     mainContent.innerHTML = html;
@@ -249,7 +308,6 @@
       return;
     }
 
-    // Group by year, then month
     const grouped = {};
     POSTS.forEach(p => {
       const parts = (p.date || "0000-00-00").split("-");
@@ -268,7 +326,6 @@
         const mName = monthNames[mIdx] || month + "月";
         html += '<div class="archive-month">' + mName + '</div>';
         grouped[year][month].forEach(p => {
-          const day = (p.date || "00").split("-")[2] || "";
           html += '<div class="archive-item">';
           html += '<a href="#/post/' + encodeURIComponent(p.slug) + '">' + escapeHtml(p.title) + '</a>';
           html += '<span class="archive-item-date">' + formatDate(p.date) + '</span>';
@@ -306,23 +363,23 @@
   }
 
   function renderAbout() {
-    mainContent.innerHTML = `
-      <div class="about-section">
-        <h1 class="page-title">关于</h1>
-        <p>你好，欢迎来到我的博客 👋</p>
-        <p>这里记录我的思考、学习和生活。喜欢简洁的设计、清晰的表达，还有不断探索新事物的过程。</p>
-        <p>你可以通过 GitHub 找到我，也欢迎在文章评论区留言交流。</p>
-        <h2>关于本站</h2>
-        <p>纯静态博客，Markdown 写作，极简风格。没有追踪器、没有广告，只为纯粹的文字表达。</p>
-      </div>
-    `;
+    mainContent.innerHTML = '\
+      <div class="about-section">\
+        <h1 class="page-title">关于</h1>\
+        <p>你好，欢迎来到我的博客 👋</p>\
+        <p>这里记录我的思考、学习和生活。喜欢简洁的设计、清晰的表达，还有不断探索新事物的过程。</p>\
+        <p>你可以通过 GitHub 找到我，也欢迎在文章评论区留言交流。</p>\
+        <h2>关于本站</h2>\
+        <p>纯静态博客，Markdown 写作，杂志编辑风设计。没有追踪器、没有广告，只为纯粹的文字表达。</p>\
+      </div>\
+    ';
     removeGiscus();
   }
 
   function renderNotFound() {
     mainContent.innerHTML =
       '<h1 class="page-title">404</h1>' +
-      '<p class="no-results">页面不存在 😢<br><br><a href="#/" style="text-decoration:underline">← 返回首页</a></p>';
+      '<p class="no-results">页面不存在<br><br><a href="#/" style="color:var(--c-accent)">← 返回首页</a></p>';
     removeGiscus();
   }
 
@@ -331,13 +388,11 @@
     const container = document.getElementById("giscus-container");
     if (!container) return;
 
-    // Skip if Giscus not configured
     if (GISCUS_CONFIG.repo === "YOUR_USERNAME/YOUR_REPO") {
-      container.innerHTML = '<p style="color:var(--c-text-secondary);font-size:0.85rem;text-align:center;padding:2rem 0">💬 评论区：部署后请配置 Giscus 参数</p>';
+      container.innerHTML = '<p style="color:var(--c-text-tertiary);font-size:0.85rem;text-align:center;padding:2rem 0">💬 评论区：部署后请配置 Giscus 参数</p>';
       return;
     }
 
-    // Remove existing script
     const existing = document.querySelector(".giscus");
     if (existing) existing.remove();
 
@@ -352,7 +407,7 @@
     script.setAttribute("data-reactions-enabled", GISCUS_CONFIG.reactionsEnabled);
     script.setAttribute("data-emit-metadata", GISCUS_CONFIG.emitMetadata);
     script.setAttribute("data-input-position", GISCUS_CONFIG.inputPosition);
-    script.setAttribute("data-theme", GISCUS_CONFIG.theme);
+    script.setAttribute("data-theme", getCurrentTheme() === "dark" ? "dark" : "light");
     script.setAttribute("data-lang", GISCUS_CONFIG.lang);
     script.setAttribute("crossorigin", "anonymous");
     script.async = true;
@@ -379,7 +434,6 @@
     }
   });
 
-  // Also update search input when navigating to search page
   window.addEventListener("hashchange", function () {
     const { path, params } = getRoute();
     if (path === "/search") {
@@ -392,7 +446,6 @@
     siteNav.classList.toggle("open");
   });
 
-  // Close menu when clicking a nav link
   siteNav.addEventListener("click", function (e) {
     if (e.target.tagName === "A") {
       siteNav.classList.remove("open");
@@ -400,6 +453,7 @@
   });
 
   // --- Init ---
+  initTheme();
   window.addEventListener("hashchange", render);
   render();
 

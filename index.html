@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="涓汉鍗氬 鈥?璁板綍鎬濊€冧笌鎴愰暱">
-  <title>鎴戠殑鍗氬</title>
+  <meta name="description" content="记录思考与成长">
+  <title>我的博客</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
   <!-- Marked.js CDN for Markdown rendering -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -13,17 +18,18 @@
 
   <header class="site-header">
     <div class="container">
-      <a href="#/" class="site-title">馃摑 鎴戠殑鍗氬</a>
-      <button class="hamburger" id="hamburger" aria-label="鑿滃崟">
+      <a href="#/" class="site-title">我的博客</a>
+      <button class="hamburger" id="hamburger" aria-label="菜单">
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="site-nav">
-        <a href="#/" id="nav-home">棣栭〉</a>
-        <a href="#/archive" id="nav-archive">褰掓。</a>
-        <a href="#/about" id="nav-about">鍏充簬</a>
+        <a href="#/" id="nav-home">首页</a>
+        <a href="#/archive" id="nav-archive">归档</a>
+        <a href="#/about" id="nav-about">关于</a>
         <form class="search-form" onsubmit="return false">
-          <input type="text" class="search-input" id="search-input" placeholder="鎼滅储鏂囩珷..." aria-label="鎼滅储">
+          <input type="text" class="search-input" id="search-input" placeholder="搜索文章..." aria-label="搜索">
         </form>
+        <button class="theme-toggle" id="theme-toggle" aria-label="切换暗色模式" title="切换暗色模式">☀️</button>
       </nav>
     </div>
   </header>
@@ -34,7 +40,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>漏 2026 鎴戠殑鍗氬 路 鐢?鉂わ笍 鍜?Markdown 椹卞姩</p>
+      <p>© 2026 我的博客 · 用心写作</p>
     </div>
   </footer>
 
