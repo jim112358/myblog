@@ -152,6 +152,14 @@
     div.textContent = str;
     return div.innerHTML;
   }
+  function estimateReadingTime(content) {
+    if (!content) return "1 分钟";
+    const chineseChars = (content.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || []).length;
+    const englishWords = (content.match(/[a-zA-Z]+/g) || []).length;
+    const minutes = Math.max(1, Math.ceil(Math.max(chineseChars / 400, englishWords / 200)));
+    return minutes + " 分钟";
+  }
+
 
   function buildTagHtml(tags) {
     return (tags || []).map(t =>
@@ -281,7 +289,7 @@
     html += '<header class="article-header">';
     html += '<h1 class="article-title">' + escapeHtml(post.title) + '</h1>';
     html += '<div class="article-meta">';
-    html += '<span>' + formatDate(post.date) + '</span>';
+    html += '<span>' + formatDate(post.date) + '</span>' + '<span class="reading-time">☕ ' + estimateReadingTime(post.content) + '</span>';
     html += '<a href="#/category/' + encodeURIComponent(post.category) + '" class="category-badge">' + escapeHtml(post.category) + '</a>';
     html += '</div>';
     html += '</header>';
@@ -292,7 +300,24 @@
     }
     html += '</footer>';
     html += '</article>';
-    html += '<section class="comments-section"><div id="giscus-container"></div></section>';
+      // Prev/Next navigation
+  var currentIndex = POSTS.indexOf(post);
+  html += '<nav class="post-nav">';
+  if (currentIndex < POSTS.length - 1) {
+    var prev = POSTS[currentIndex + 1];
+    html += '<a href="#/post/' + encodeURIComponent(prev.slug) + '">← ' + escapeHtml(prev.title) + '</a>';
+  } else {
+    html += '<span class="post-nav-placeholder"></span>';
+  }
+  if (currentIndex > 0) {
+    var next = POSTS[currentIndex - 1];
+    html += '<a href="#/post/' + encodeURIComponent(next.slug) + '">' + escapeHtml(next.title) + ' →</a>';
+  } else {
+    html += '<span class="post-nav-placeholder"></span>';
+  }
+  html += '</nav>';
+
+  html += '<section class="comments-section"><div id="giscus-container"></div></section>';
 
     mainContent.innerHTML = html;
     loadGiscus();

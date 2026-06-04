@@ -1,5 +1,5 @@
 /* ============================================
-   杂志编辑风 — Editorial Blog Styles
+   鏉傚織缂栬緫椋?鈥?Editorial Blog Styles
    ============================================ */
 
 /* --- Reset & Base --- */
@@ -552,6 +552,40 @@ a { color: inherit; text-decoration: none; }
 
 .back-link:hover { color: var(--c-accent); }
 
+
+/* --- Reading Time --- */
+.reading-time {
+  font-size: 0.78rem;
+  color: var(--c-text-tertiary);
+  margin-left: auto;
+}
+
+/* --- Post Navigation (Prev/Next) --- */
+.post-nav {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.post-nav a {
+  font-size: 0.85rem;
+  color: var(--c-text-secondary);
+  transition: color var(--transition);
+  max-width: 45%;
+  line-height: 1.5;
+}
+
+.post-nav a:hover {
+  color: var(--c-accent);
+}
+
+.post-nav-placeholder {
+  font-size: 0.85rem;
+  color: var(--c-text-tertiary);
+}
 /* --- Responsive --- */
 @media (max-width: 640px) {
   html { font-size: 15px; }
