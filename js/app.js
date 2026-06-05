@@ -35,6 +35,7 @@
   }
 
   function setTheme(theme) {
+    syncHighlightTheme();
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem(THEME_KEY, theme);
     updateThemeIcon(theme);
@@ -52,6 +53,7 @@
   }
 
   function initTheme() {
+    syncHighlightTheme();
     const saved = localStorage.getItem(THEME_KEY);
     if (saved) {
       setTheme(saved);
@@ -320,6 +322,8 @@
   html += '<section class="comments-section"><div id="giscus-container"></div></section>';
 
     mainContent.innerHTML = html;
+    if (typeof hljs !== "undefined") hljs.highlightAll();
+    fixExternalLinks();
     loadGiscus();
   }
 
@@ -476,6 +480,56 @@
       siteNav.classList.remove("open");
     }
   });
+
+  
+  // --- Progress Bar ---
+  const progressBar = document.getElementById("progress-bar");
+  window.addEventListener("scroll", function () {
+    if (!progressBar) return;
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    progressBar.style.width = pct + "%";
+  });
+
+  // --- Back to Top ---
+  const backToTop = document.getElementById("back-to-top");
+  if (backToTop) {
+    window.addEventListener("scroll", function () {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop;
+      if (scrollTop > 400) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // --- External links → new tab ---
+  function fixExternalLinks() {
+    var article = document.querySelector(".article-content");
+    if (!article) return;
+    var links = article.querySelectorAll("a[href^='http']");
+    links.forEach(function (link) {
+      if (!link.href.includes("jim112358.github.io")) {
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      }
+    });
+  }
+
+  // --- Syntax Highlight Theme Sync ---
+  function syncHighlightTheme() {
+    var lightCSS = document.getElementById("hljs-light");
+    var darkCSS = document.getElementById("hljs-dark");
+    if (!lightCSS || !darkCSS) return;
+    var isDark = getCurrentTheme() === "dark";
+    lightCSS.disabled = isDark;
+    darkCSS.disabled = !isDark;
+  }
 
   // --- Init ---
   initTheme();

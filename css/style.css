@@ -1,5 +1,5 @@
 /* ============================================
-   鏉傚織缂栬緫椋?鈥?Editorial Blog Styles
+   閺夊倸绻旂紓鏍帆妞?閳?Editorial Blog Styles
    ============================================ */
 
 /* --- Reset & Base --- */
@@ -553,6 +553,107 @@ a { color: inherit; text-decoration: none; }
 .back-link:hover { color: var(--c-accent); }
 
 
+
+/* --- Progress Bar --- */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--c-accent);
+  z-index: 200;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* --- Back to Top --- */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border);
+  background: var(--c-bg-card);
+  color: var(--c-text-secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition), background var(--transition);
+  z-index: 150;
+  box-shadow: var(--shadow-sm);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--c-accent);
+  color: #fff;
+  border-color: var(--c-accent);
+}
+
+/* --- Footer Social --- */
+.footer-social {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.footer-social a {
+  font-size: 0.82rem;
+  color: var(--c-text-secondary);
+  transition: color var(--transition);
+  font-weight: 500;
+}
+
+.footer-social a:hover {
+  color: var(--c-accent);
+}
+
+.footer-dot {
+  color: var(--c-text-tertiary);
+  font-size: 0.7rem;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+}
+
+/* --- RSS Link (nav) --- */
+.rss-link {
+  font-size: 0.95rem;
+  color: var(--c-text-tertiary) !important;
+  transition: color var(--transition) !important;
+  border-bottom: none !important;
+  padding: 0.15rem 0;
+}
+
+.rss-link:hover {
+  color: var(--c-accent) !important;
+}
+
+/* --- External Link Icon --- */
+.article-content a[target="_blank"]::after {
+  content: " ↗";
+  font-size: 0.7em;
+  opacity: 0.6;
+}
+
+/* --- Code Highlighting Dark Mode --- */
+[data-theme="dark"] #hljs-light { disabled: true; }
+[data-theme="dark"] #hljs-dark { disabled: false; }
 /* --- Reading Time --- */
 .reading-time {
   font-size: 0.78rem;

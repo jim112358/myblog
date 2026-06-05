@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>我的博客</title>
+    <link>https://jim112358.github.io/myblog</link>
+    <description>记录思考与成长</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 05 Jun 2026 15:19:13 GMT</lastBuildDate>
+    <atom:link href="https://jim112358.github.io/myblog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>极简中国史：上下五千年</title>
+      <link>https://jim112358.github.io/myblog/#/post/china-history</link>
+      <guid>https://jim112358.github.io/myblog/#/post/china-history</guid>
+      <pubDate>Wed, 03 Jun 2026 16:00:00 GMT</pubDate>
+      <description>从炎黄传说到改革开放，五千年中华文明从未断流。一篇极简速览，带你穿越华夏历史的长河。</description>
+      <category>读书</category>
+      <category>历史</category>
+      <category>中国</category>
+      <category>文化</category>
+    </item>
+    <item>
+      <title>你好，世界！</title>
+      <link>https://jim112358.github.io/myblog/#/post/hello-world</link>
+      <guid>https://jim112358.github.io/myblog/#/post/hello-world</guid>
+      <pubDate>Sun, 31 May 2026 16:00:00 GMT</pubDate>
+      <description>这是我的第一篇博客文章，记录了这个网站的诞生。从想法到实现，聊聊为什么想写博客，以及这个站点的设计理念。</description>
+      <category>生活</category>
+      <category>博客</category>
+      <category>随笔</category>
+      <category>开始</category>
+    </item>
+    <item>
+      <title>Markdown 写作指南</title>
+      <link>https://jim112358.github.io/myblog/#/post/markdown-guide</link>
+      <guid>https://jim112358.github.io/myblog/#/post/markdown-guide</guid>
+      <pubDate>Wed, 27 May 2026 16:00:00 GMT</pubDate>
+      <description>一篇简短的 Markdown 语法速查指南，帮你快速掌握 Markdown 写作的常用技巧。</description>
+      <category>技术</category>
+      <category>Markdown</category>
+      <category>教程</category>
+      <category>工具</category>
+    </item>
+  </channel>
+</rss>
